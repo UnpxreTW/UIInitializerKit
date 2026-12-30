@@ -1,0 +1,3 @@
+{"name":"UIInitializerKit","height":300,
+"en":{"line":"Create and lay out UIKit views in a declarative style.","points":["Configure a view in a closure as you create it.","Add a subview and its Auto Layout constraints in one call.","For iOS 14 or later, with Swift 6.0 or later."]},
+"zh":{"line":"以宣告式風格建立 UIKit 視圖與佈局。","points":["建立視圖的同時，用閉包完成設定。","一次加入子視圖與它的 Auto Layout 約束。","需要 iOS 14 以上、Swift 6.0 以上。"]}}

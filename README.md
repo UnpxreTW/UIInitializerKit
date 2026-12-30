@@ -1,16 +1,19 @@
 <!-- SPDX-FileCopyrightText: 2026 Unpxre (GitHub: UnpxreTW) -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# UIInitializerKit
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/intro-dark.svg"><img alt="UIInitializerKit. Create and lay out UIKit views in a declarative style. 以宣告式風格建立 UIKit 視圖與佈局。" src="docs/readme/intro-light.svg" width="100%" height="300"></picture>
 
-以宣告式風格初始化 UIKit 元件的 Swift Package——閉包初始化器搭配 `@resultBuilder` 約束 DSL。
+## Install
 
-## 特色
+Requires iOS 14 or later and Swift 6.0 or later.
 
-- **DeclarativeInitialization**：任何 `UIView` 子類都能用設定閉包直接初始化；`UIButton`（可帶 `ButtonType` 或 iOS 15+ `Configuration`）、`UIStackView`、`UITableView`、`UIVisualEffectView`（可帶 `effect`）另有專用參數版；非視圖的 `UIBarButtonItem` 也支援（可帶 `title`／`image`／`primaryAction`／`menu`、`systemItem` 或 `customView`）
-- **ConstraintBuilder**：`@resultBuilder` 約束 DSL——`addSubview(_:withConstraints:)` 加入子視圖同時掛約束、自動處理 `translatesAutoresizingMaskIntoConstraints` 與 activate，支援 `if` / `for` / `switch` 組約束；回傳已啟用的 `[NSLayoutConstraint]`，要事後改 `constant` 或切 `isActive` 直接留著用（不需要就忽略，不會有警告）
+```swift
+.package(url: "https://github.com/UnpxreTW/UIInitializerKit", branch: "main")
+```
 
-## 使用
+The library contains two modules. Import the ones you need.
+
+## Use
 
 ```swift
 import ConstraintBuilder
@@ -28,28 +31,17 @@ view.addSubview(titleLabel) {
 }
 ```
 
-> 單一 library 內含兩個 module，依需求分別 `import`。
+The [full guide (in Traditional Chinese)](docs/README.zh-TW.md) lists the supported UIKit types and constraint features.
 
-## 安裝
+## Development
 
-```swift
-.package(url: "https://github.com/UnpxreTW/UIInitializerKit", branch: "main")
-```
-
-## 需求
-
-Swift 6.0+、UIKit（CI 以 Xcode 26.3 iOS Simulator 建置）
-
-## 開發
-
-純 Swift Package，UIKit 依賴僅 iOS SDK 可用（非 macOS），建置走 iOS Simulator：
+UIKit is not available on macOS, so build and test with the iOS Simulator:
 
 ```shell
-xcodebuild build -scheme UIInitializerKit -destination 'generic/platform=iOS Simulator'
+xcodebuild build -scheme UIInitializerKit -destination 'generic/platform=iOS Simulator' -skipPackagePluginValidation
+xcodebuild test -scheme UIInitializerKit -destination 'platform=iOS Simulator,name=iPhone 17' -skipPackagePluginValidation
 ```
 
-CI（GitHub Actions）跑同一條指令，見 `.github/workflows/build.yml`。
+## License
 
-## 授權
-
-Apache-2.0（REUSE 合規）
+[Apache-2.0](LICENSE)
